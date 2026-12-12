@@ -1,26 +1,51 @@
-# CAD-JR — descargas
+# CAD-JR: CAD 2D para ingeniería civil y drenaje urbano (EPA SWMM)
 
-CAD-JR es un programa de dibujo CAD 2D con herramientas de ingeniería civil (superficies TIN, alineamientos, perfiles, puntos COGO) y de drenaje urbano (modelos EPA SWMM).
+**2D CAD for civil engineering and stormwater modeling on Windows** · [English below](#english)
 
-Este repositorio contiene solo los ejecutables. El código fuente es privado.
+CAD-JR es un programa de dibujo CAD 2D para Windows que abre y guarda archivos DWG y DXF, con herramientas de ingeniería civil, topografía y drenaje urbano.
 
 ## Descargar
 
-1. Abra [Releases](../../releases/latest).
-2. Descargue `CAD-JR.exe`. Es un solo archivo y no necesita instalación (Windows 10/11, 64 bits).
+1. Abra la [última versión](../../releases/latest).
+2. Descargue un archivo. No necesita instalación (Windows 10/11, 64 bits):
+   - `CAD-JR.exe`: unidades métricas, en español, inglés, portugués y francés.
+   - `CAD-JR_US.exe`: en inglés, con pies y acres.
 
-Para saber si hay una versión nueva, use el comando `ACTUALIZAR` dentro de CAD-JR.
+Para ver un proyecto de ejemplo con una guía paso a paso, escriba `TUTORIAL`. Para saber si hay una versión nueva, use `ACTUALIZAR`.
 
+## Qué hace
 
-`CAD-JR.exe` usa unidades métricas y está en español, inglés, portugués y francés. `CAD-JR_US.exe` es la edición en inglés con pies y acres.
+- **Dibujo:** DWG y DXF, bloques, cotas, hojas de impresión y PDF.
+- **Superficies:** TIN desde puntos o nubes LAS/LAZ (LAZ necesita QGIS), curvas de nivel, volúmenes y plataformas con taludes.
+- **Vías:** alineamientos, perfiles, secciones transversales, corredor, peralte y diagrama de masas.
+- **Topografía:** puntos COGO, poligonales, LandXML y más de 5800 sistemas de referencia (EPSG).
+- **Drenaje urbano:** modelos `.inp` de EPA SWMM: edición, resultados, comparación con mediciones y escenarios. Para simular hay que tener EPA SWMM instalado.
+
+Este repositorio contiene solo los ejecutables. El código fuente es privado.
 
 ## English
 
-CAD-JR is a 2D CAD program with civil engineering tools (TIN surfaces, alignments, profiles, COGO points) and urban drainage (EPA SWMM models).
+CAD-JR is a 2D CAD program for Windows that opens and saves DWG and DXF files, with tools for civil engineering, surveying and urban drainage.
 
-Open [Releases](../../releases/latest) and download one file. No installation needed (Windows 10/11, 64-bit):
+### Download
+
+Open the [latest release](../../releases/latest) and download one file. No installation needed (Windows 10/11, 64-bit):
 
 - `CAD-JR_US.exe`: English, US customary units (feet, acres, cfs).
 - `CAD-JR.exe`: metric units, in Spanish, English, Portuguese and French.
 
-To check for a new version, use the `UPDATE` command in CAD-JR.
+Type `TUTORIAL` for a sample project with a step-by-step guide, or `UPDATE` to check for a new version.
+
+### Features
+
+- **Drafting:** DWG and DXF, blocks, dimensions, layouts and PDF.
+- **Surfaces:** TIN from points or LAS/LAZ point clouds (LAZ needs QGIS), contours, volumes and grading pads.
+- **Roads:** alignments, profiles, cross sections, corridor, superelevation and mass haul diagram.
+- **Surveying:** COGO points, traverses, LandXML and 5800+ coordinate systems (EPSG).
+- **Stormwater:** EPA SWMM `.inp` models: editing, results, comparison with measured data and scenarios. Running a simulation requires EPA SWMM.
+
+This repository contains only the executables. The source code is private.
+
+---
+
+CAD-JR no está afiliado a la EPA ni a Autodesk. / CAD-JR is not affiliated with the EPA or Autodesk.
