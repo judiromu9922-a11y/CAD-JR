@@ -13,6 +13,10 @@ CAD-JR es un programa de dibujo CAD 2D para Windows que abre y guarda archivos D
 
 Para ver un proyecto de ejemplo con una guía paso a paso, escriba `TUTORIAL`. Para saber si hay una versión nueva, use `ACTUALIZAR`.
 
+### En el celular (Android)
+
+Descargue [CAD-JR-Movil.apk](../../releases/download/movil-v1.0.0/CAD-JR-Movil.apk) en el celular, ábralo y acepte instalar desde esa fuente. Es un visor de DWG y DXF con medidas, capas, 3D, GPS sobre el plano y notas de obra. No edita planos. Pide Android 8.0 o posterior.
+
 ## Qué hace
 
 - **Dibujo:** DWG y DXF, bloques, cotas, hojas de impresión y PDF.
@@ -35,6 +39,8 @@ Open the [latest release](../../releases/latest) and download one file. No insta
 - `CAD-JR.exe`: metric units, in Spanish, English, Portuguese and French.
 
 Type `TUTORIAL` for a sample project with a step-by-step guide, or `UPDATE` to check for a new version.
+
+**Android:** [CAD-JR-Movil.apk](../../releases/download/movil-v1.0.0/CAD-JR-Movil.apk) is a DWG and DXF viewer with measuring, layers, 3D, GPS position and site notes. It does not edit drawings and its interface is in Spanish. Requires Android 8.0 or later.
 
 ### Features
 
