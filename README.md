@@ -15,7 +15,7 @@ Para ver un proyecto de ejemplo con una guía paso a paso, escriba `TUTORIAL`. P
 
 ### En el celular (Android)
 
-Descargue [CAD-JR-Movil.apk](../../releases/download/movil-v1.0.0/CAD-JR-Movil.apk) en el celular, ábralo y acepte instalar desde esa fuente. Es un visor de DWG y DXF con medidas, capas, 3D, GPS sobre el plano y notas de obra. No edita planos. Pide Android 8.0 o posterior.
+Descargue [CAD-JR-Movil.apk](../../releases/download/movil-v1.1.0/CAD-JR-Movil.apk) en el celular, ábralo y acepte instalar desde esa fuente. Es un visor de DWG y DXF con medidas, capas, 3D, GPS sobre el plano y notas de obra. Sale en español, inglés, portugués o francés. No edita planos. Pide Android 8.0 o posterior.
 
 ## Qué hace
 
@@ -40,7 +40,7 @@ Open the [latest release](../../releases/latest) and download one file. No insta
 
 Type `TUTORIAL` for a sample project with a step-by-step guide, or `UPDATE` to check for a new version.
 
-**Android:** [CAD-JR-Movil.apk](../../releases/download/movil-v1.0.0/CAD-JR-Movil.apk) is a DWG and DXF viewer with measuring, layers, 3D, GPS position and site notes. It does not edit drawings and its interface is in Spanish. Requires Android 8.0 or later.
+**Android:** [CAD-JR-Movil.apk](../../releases/download/movil-v1.1.0/CAD-JR-Movil.apk) is a DWG and DXF viewer with measuring, layers, 3D, GPS position and site notes. It does not edit drawings. Available in English, Spanish, Portuguese and French. Requires Android 8.0 or later.
 
 ### Features
 
