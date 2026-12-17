@@ -27,18 +27,28 @@
     <p>Para estudiantes y docentes, sin uso comercial.</p>
     <div class="pagos" data-plan="academica"></div></section>
 </div>
+<h2>Cómo comprar</h2>
+<ol class="hace">
+  <li>Descargue CAD-JR, escriba <b>LICENCIA</b> en la línea de órdenes y copie el código de su equipo (16 letras).</li>
+  <li>Pague con PayPal o, desde Colombia, con Wompi (PSE, Nequi o tarjeta).</li>
+  <li>Envíe el comprobante y el código de su equipo a <span data-contacto></span>.</li>
+  <li>Recibe su código de activación en máximo un día hábil. Péguelo en <b>LICENCIA</b>.</li>
+</ol>
 <p class="nota">Precios finales. Puede retractarse dentro de los 5 días hábiles siguientes a la compra (Ley 1480 de 2011).
   Lea los <a href="terminos.html">términos y condiciones</a> antes de comprar.</p>
 <footer><a href="terminos.html">Términos y condiciones</a> · <a href="https://github.com/judiromu9922-a11y/CAD-JR/issues">Contacto</a></footer>
 </main>
 <script>
-// Lo único que hay que editar: precios y enlaces de pago. Enlace vacío = el botón dice «Próximamente».
+// Lo único que hay que editar: correo, precios y enlaces de pago. Enlace vacío = el botón dice «Próximamente».
+const CONTACTO = ""; // correo de ventas y soporte, p. ej. "ventas@ejemplo.com"
 const PRECIOS = {vida: ["USD 15", "COP 59.900"], renovar: ["USD 8", "COP 29.900"], academica: ["USD 9", "COP 35.900"]};
 const PAGOS = {
-  vida:      {internacional: [["Paddle", ""], ["PayPal", ""]], colombia: [["Wompi (PSE, Nequi, tarjeta)", ""], ["PayPal", ""]]},
-  renovar:   {internacional: [["Paddle", ""], ["PayPal", ""]], colombia: [["Wompi (PSE, Nequi, tarjeta)", ""], ["PayPal", ""]]},
-  academica: {internacional: [["Paddle", ""], ["PayPal", ""]], colombia: [["Wompi (PSE, Nequi, tarjeta)", ""], ["PayPal", ""]]}
+  vida:      {internacional: [["PayPal (tarjeta o cuenta)", ""]], colombia: [["Wompi (PSE, Nequi, tarjeta)", ""], ["PayPal", ""]]},
+  renovar:   {internacional: [["PayPal (tarjeta o cuenta)", ""]], colombia: [["Wompi (PSE, Nequi, tarjeta)", ""], ["PayPal", ""]]},
+  academica: {internacional: [["PayPal (tarjeta o cuenta)", ""]], colombia: [["Wompi (PSE, Nequi, tarjeta)", ""], ["PayPal", ""]]}
 };
+for (const el of document.querySelectorAll("[data-contacto]"))
+  el.innerHTML = CONTACTO ? `<a href="mailto:${CONTACTO}">${CONTACTO}</a>` : "el correo de contacto (próximamente)";
 for (const el of document.querySelectorAll("[data-precio]")) el.textContent = PRECIOS[el.dataset.precio].join(" · ");
 for (const el of document.querySelectorAll("[data-plan]")) {
   const p = PAGOS[el.dataset.plan];
