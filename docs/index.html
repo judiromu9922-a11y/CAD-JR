@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAD-JR · CAD 2D para ingeniería civil y drenaje urbano</title>
+<meta name="description" content="CAD 2D para Windows: DWG y DXF, superficies TIN, vías, topografía y modelos EPA SWMM.">
+<link rel="stylesheet" href="estilo.css"></head>
+<body><main>
+<h1>CAD-JR</h1>
+<p class="sub">CAD 2D para Windows con herramientas de ingeniería civil, topografía y drenaje urbano.</p>
+<ul class="hace">
+  <li><b>Dibujo:</b> abre y guarda DWG y DXF, bloques, cotas, hojas de impresión y PDF.</li>
+  <li><b>Superficies:</b> TIN desde puntos o nubes LAS, curvas de nivel, volúmenes y plataformas.</li>
+  <li><b>Vías:</b> alineamientos, perfiles, secciones, corredor, peralte y revisión con la norma INVIAS.</li>
+  <li><b>Topografía:</b> puntos COGO, poligonales, libreta de campo, LandXML y más de 5800 sistemas EPSG.</li>
+  <li><b>Drenaje urbano:</b> edición y resultados de modelos EPA SWMM.</li>
+</ul>
+<p><a class="boton" href="https://github.com/judiromu9922-a11y/CAD-JR/releases/latest">Descargar gratis</a></p>
+
+<h2>Licencia</h2>
+<div class="planes">
+  <section><h3>De por vida</h3><p class="precio"><span data-precio="vida"></span></p>
+    <p>La versión que compra, para siempre, más 12 meses de actualizaciones. Hasta 2 equipos.</p>
+    <div class="pagos" data-plan="vida"></div></section>
+  <section><h3>Renovar actualizaciones</h3><p class="precio"><span data-precio="renovar"></span></p>
+    <p>12 meses más de versiones nuevas. Opcional, sin cobros automáticos.</p>
+    <div class="pagos" data-plan="renovar"></div></section>
+  <section><h3>Académica</h3><p class="precio"><span data-precio="academica"></span></p>
+    <p>Para estudiantes y docentes, sin uso comercial.</p>
+    <div class="pagos" data-plan="academica"></div></section>
+</div>
+<p class="nota">Precios finales. Puede retractarse dentro de los 5 días hábiles siguientes a la compra (Ley 1480 de 2011).
+  Lea los <a href="terminos.html">términos y condiciones</a> antes de comprar.</p>
+<footer><a href="terminos.html">Términos y condiciones</a> · <a href="https://github.com/judiromu9922-a11y/CAD-JR/issues">Contacto</a></footer>
+</main>
+<script>
+// Lo único que hay que editar: precios y enlaces de pago. Enlace vacío = el botón dice «Próximamente».
+const PRECIOS = {vida: ["USD 15", "COP 59.900"], renovar: ["USD 8", "COP 29.900"], academica: ["USD 9", "COP 35.900"]};
+const PAGOS = {
+  vida:      {internacional: [["Paddle", ""], ["PayPal", ""]], colombia: [["Wompi (PSE, Nequi, tarjeta)", ""], ["PayPal", ""]]},
+  renovar:   {internacional: [["Paddle", ""], ["PayPal", ""]], colombia: [["Wompi (PSE, Nequi, tarjeta)", ""], ["PayPal", ""]]},
+  academica: {internacional: [["Paddle", ""], ["PayPal", ""]], colombia: [["Wompi (PSE, Nequi, tarjeta)", ""], ["PayPal", ""]]}
+};
+for (const el of document.querySelectorAll("[data-precio]")) el.textContent = PRECIOS[el.dataset.precio].join(" · ");
+for (const el of document.querySelectorAll("[data-plan]")) {
+  const p = PAGOS[el.dataset.plan];
+  el.innerHTML = [["Desde el exterior", p.internacional], ["Desde Colombia", p.colombia]].map(([t, l]) =>
+    `<p class="donde">${t}</p>` + l.map(([n, u]) => u
+      ? `<a class="boton" href="${u}" rel="noopener">${n}</a>`
+      : `<span class="boton apagado">${n} · Próximamente</span>`).join("")).join("");
+}
+</script></body></html>
