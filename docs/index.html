@@ -13,48 +13,54 @@
   <li><b>Topografía:</b> puntos COGO, poligonales, libreta de campo, LandXML y más de 5800 sistemas EPSG.</li>
   <li><b>Drenaje urbano:</b> edición y resultados de modelos EPA SWMM.</li>
 </ul>
-<p><a class="boton" href="https://github.com/judiromu9922-a11y/CAD-JR/releases/latest">Descargar gratis</a></p>
+<p><a class="boton" href="https://github.com/judiromu9922-a11y/CAD-JR/releases/latest">Descargar: 30 días de prueba gratis</a></p>
+<p class="nota">Después de la prueba, sin licencia, CAD-JR sigue abriendo, mostrando, midiendo, imprimiendo y exportando sus dibujos (modo de solo lectura).</p>
 
 <h2>Licencia</h2>
 <div class="planes">
   <section><h3>De por vida</h3><p class="precio"><span data-precio="vida"></span></p>
-    <p>La versión que compra, para siempre, más 12 meses de actualizaciones. Hasta 2 equipos.</p>
-    <div class="pagos" data-plan="vida"></div></section>
+    <p>La versión que compra, para siempre, más 12 meses de actualizaciones. Un equipo a la vez: puede pasarla a otro hasta 3 veces al año.</p>
+    <div class="pagos" data-plan="vida"></div><div class="resultado" data-resultado="vida"></div></section>
   <section><h3>Renovar actualizaciones</h3><p class="precio"><span data-precio="renovar"></span></p>
-    <p>12 meses más de versiones nuevas. Opcional, sin cobros automáticos.</p>
-    <div class="pagos" data-plan="renovar"></div></section>
+    <p>12 meses más de versiones nuevas para una licencia que ya tiene. Opcional, sin cobros automáticos.</p>
+    <p><input data-clave="renovar" placeholder="Su clave CJR-…" aria-label="Clave de la licencia a renovar"></p>
+    <div class="pagos" data-plan="renovar"></div><div class="resultado" data-resultado="renovar"></div></section>
   <section><h3>Académica</h3><p class="precio"><span data-precio="academica"></span></p>
-    <p>Para estudiantes y docentes, sin uso comercial.</p>
-    <div class="pagos" data-plan="academica"></div></section>
+    <p>Para estudiantes y docentes con documento vigente, sin uso comercial. Un equipo a la vez.</p>
+    <div class="pagos" data-plan="academica"></div><div class="resultado" data-resultado="academica"></div></section>
 </div>
 <h2>Cómo comprar</h2>
 <ol class="hace">
-  <li>Descargue CAD-JR, escriba <b>LICENCIA</b> en la línea de órdenes y copie el código de su equipo (16 letras).</li>
-  <li>Pague con PayPal o, desde Colombia, con Wompi (PSE, Nequi o tarjeta).</li>
-  <li>Envíe el comprobante y el código de su equipo a <span data-contacto></span>.</li>
-  <li>Recibe su código de activación en máximo un día hábil. Péguelo en <b>LICENCIA</b>.</li>
+  <li>Pague con PayPal (desde cualquier país, en dólares) o con Wompi (desde Colombia: PSE, Nequi o tarjeta, en pesos).</li>
+  <li>Al aprobarse el pago, la página le muestra su <b>clave de licencia</b> (CJR-…). Guárdela.</li>
+  <li>En CAD-JR escriba <b>LICENCIA</b> y pegue la clave. Necesita internet al activar y, de vez en cuando, para verificarla.</li>
+  <li>¿Cambió de computador? Pegue la misma clave en el nuevo: el anterior queda en solo lectura.</li>
 </ol>
-<p class="nota">Precios finales. Puede retractarse dentro de los 5 días hábiles siguientes a la compra (Ley 1480 de 2011).
-  Lea los <a href="terminos.html">términos y condiciones</a> antes de comprar.</p>
-<footer><a href="terminos.html">Términos y condiciones</a> · <a href="https://github.com/judiromu9922-a11y/CAD-JR/issues">Contacto</a></footer>
+<p class="nota">Precios finales. Puede retractarse dentro de los 5 días hábiles siguientes a la compra (Ley 1480 de 2011)
+  escribiendo a <span data-contacto></span>. Lea los <a href="terminos.html">términos y condiciones</a> antes de comprar.</p>
+<footer><a href="terminos.html">Términos y condiciones</a> · <span data-contacto></span></footer>
 </main>
+<script src="venta.js"></script>
 <script>
-// Lo único que hay que editar: correo, precios y enlaces de pago. Enlace vacío = el botón dice «Próximamente».
-const CONTACTO = ""; // correo de ventas y soporte, p. ej. "ventas@ejemplo.com"
-const PRECIOS = {vida: ["USD 15", "COP 59.900"], renovar: ["USD 8", "COP 29.900"], academica: ["USD 9", "COP 35.900"]};
-const PAGOS = {
-  vida:      {internacional: [["PayPal (tarjeta o cuenta)", ""]], colombia: [["Wompi (PSE, Nequi, tarjeta)", ""], ["PayPal", ""]]},
-  renovar:   {internacional: [["PayPal (tarjeta o cuenta)", ""]], colombia: [["Wompi (PSE, Nequi, tarjeta)", ""], ["PayPal", ""]]},
-  academica: {internacional: [["PayPal (tarjeta o cuenta)", ""]], colombia: [["Wompi (PSE, Nequi, tarjeta)", ""], ["PayPal", ""]]}
-};
-for (const el of document.querySelectorAll("[data-contacto]"))
-  el.innerHTML = CONTACTO ? `<a href="mailto:${CONTACTO}">${CONTACTO}</a>` : "el correo de contacto (próximamente)";
 for (const el of document.querySelectorAll("[data-precio]")) el.textContent = PRECIOS[el.dataset.precio].join(" · ");
 for (const el of document.querySelectorAll("[data-plan]")) {
-  const p = PAGOS[el.dataset.plan];
-  el.innerHTML = [["Desde el exterior", p.internacional], ["Desde Colombia", p.colombia]].map(([t, l]) =>
-    `<p class="donde">${t}</p>` + l.map(([n, u]) => u
-      ? `<a class="boton" href="${u}" rel="noopener">${n}</a>`
-      : `<span class="boton apagado">${n} · Próximamente</span>`).join("")).join("");
+  const plan = el.dataset.plan, res = document.querySelector(`[data-resultado="${plan}"]`);
+  el.innerHTML = '<p class="donde">Desde Colombia</p>' + (WOMPI[plan]
+      ? `<a class="boton" href="${WOMPI[plan]}" rel="noopener">Wompi (PSE, Nequi, tarjeta)</a>`
+      : '<span class="boton apagado">Wompi · Próximamente</span>')
+    + '<p class="donde">Desde cualquier país</p><div class="paypal"></div>';
+  const pp = el.querySelector(".paypal");
+  if (!SERVIDOR || !PAYPAL_CLIENT_ID) { pp.innerHTML = '<span class="boton apagado">PayPal · Próximamente</span>'; continue; }
+  conPaypal(() => paypal.Buttons({
+    style: { layout: "horizontal", tagline: false, height: 38 },
+    createOrder: async () => {
+      const clave = document.querySelector(`[data-clave="${plan}"]`)?.value.trim();
+      if (plan === "renovar" && !clave) { mostrarError(res, new Error("falta")); throw new Error("falta"); }
+      return (await pedir("/paypal/orden", { plan, clave })).id;
+    },
+    onApprove: async d => { try { mostrarClave(res, await pedir("/paypal/capturar", { id: d.orderID })); } catch (e) { mostrarError(res, e); } },
+    onError: e => mostrarError(res, e)
+  }).render(pp));
 }
-</script></body></html>
+</script>
+</body></html>

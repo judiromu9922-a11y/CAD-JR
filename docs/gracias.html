@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAD-JR · Su licencia</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="estilo.css"></head>
+<body><main>
+<h1>CAD-JR</h1>
+<h2>Gracias por su compra</h2>
+<div class="resultado" id="res"><p>Confirmando el pago con Wompi…</p></div>
+<div id="renovar" hidden>
+  <p>Este pago es una renovación. Escriba la clave de la licencia que quiere renovar:</p>
+  <p><input id="clave" placeholder="CJR-…" aria-label="Clave de la licencia"></p>
+  <p><button class="boton" id="aplicar">Renovar</button></p>
+</div>
+<p><a href="./">Volver</a> · <a href="terminos.html">Términos y condiciones</a></p>
+</main>
+<script src="venta.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("id"), res = document.getElementById("res");
+async function confirmar(clave) {
+  try {
+    const d = await pedir("/wompi/confirmar", { id, clave });
+    document.getElementById("renovar").hidden = !d.necesitaClave;
+    if (d.necesitaClave) res.innerHTML = ""; else mostrarClave(res, d);
+  } catch (e) { mostrarError(res, e); }
+}
+document.getElementById("aplicar").onclick = () => confirmar(document.getElementById("clave").value.trim());
+if (id && SERVIDOR) confirmar(); else mostrarError(res, new Error("pago"));
+</script>
+</body></html>
