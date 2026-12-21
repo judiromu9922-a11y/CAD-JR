@@ -2,8 +2,8 @@
 const SERVIDOR = "";          // dirección del servidor de licencias, p. ej. "https://cadjr-licencias.SU-CUENTA.workers.dev"
 const PAYPAL_CLIENT_ID = "";  // Client ID de la app de PayPal (es público; el secreto va solo en el servidor)
 const CONTACTO = "ventas.cadjr@gmail.com";          // correo de ventas y soporte
-const PRECIOS = { vida: ["USD 15", "COP 59.900"], renovar: ["USD 8", "COP 29.900"], academica: ["USD 9", "COP 35.900"] }; // iguales a PRECIOS del servidor
-const WOMPI = { vida: "", renovar: "", academica: "" }; // links de pago de Wompi (https://checkout.wompi.co/l/...)
+const PRECIOS = { anual: ["USD 15", "COP 59.900"], renovar: ["USD 13,50", "COP 53.910"], academica: ["USD 9", "COP 35.900"] }; // iguales a PRECIOS del servidor
+const WOMPI = { anual: "", renovar: "", academica: "" }; // links de pago de Wompi (https://checkout.wompi.co/l/...)
 // =======================================
 
 for (const el of document.querySelectorAll("[data-contacto]"))
@@ -19,6 +19,8 @@ async function pedir(ruta, cuerpo) {
 const ERRORES = {
   falta: "Escriba primero la clave de la licencia que quiere renovar.",
   clave: "Esa clave de licencia no existe. Revise que la copió completa.",
+  vencida: "Esa licencia venció hace más de un mes y ya no tiene el descuento: compre una licencia anual nueva.",
+  plan: "Esa clave no se puede renovar (la académica se compra de nuevo cada año, y una licencia anulada no se renueva).",
   pago: "El pago no aparece aprobado. Si ya le cobraron, escríbanos con el comprobante.",
 };
 
@@ -29,7 +31,7 @@ function mostrarError(el, e) {
 
 function mostrarClave(el, d) {
   el.innerHTML = `<p><b>Su clave de licencia</b> (guárdela: también sirve para pasarla a otro equipo):</p><p class="clave"></p>
-    <p>En CAD-JR escriba <b>LICENCIA</b> y péguela. Actualizaciones hasta <span class="hasta"></span>.</p>`;
+    <p>En CAD-JR escriba <b>LICENCIA</b> y péguela. Vigente hasta <span class="hasta"></span>.</p>`;
   el.querySelector(".clave").textContent = d.clave;
   el.querySelector(".hasta").textContent = d.hasta;
 }
