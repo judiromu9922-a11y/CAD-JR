@@ -31,6 +31,20 @@
     <div class="pagos" data-plan="academica"></div><div class="resultado" data-resultado="academica"></div></section>
 </div>
 <p><b>CAD-JR Móvil</b> (visor para Android) es gratis y no necesita licencia: la licencia cubre solo el programa de escritorio. Se entrega sin garantía; la ubicación, las fotos y las notas de voz se quedan en su teléfono. Ver los <a href="terminos.html">términos</a>.</p>
+<h2 id="mapas">Mapas de fondo</h2>
+<p>CAD-JR muestra debajo del dibujo cualquier servicio de teselas XYZ (comando <b>FONDOCONFIG</b> → «Otro servicio XYZ»: copie la plantilla en <b>Plantilla</b> y el crédito en <b>Atribución</b>). El dibujo necesita su sistema de referencia (comando <b>SISTEMA</b>).</p>
+<p class="aviso"><b>Importante:</b> use solo servicios que tenga permitido usar y cumpla sus términos. Que un servidor entregue imágenes no significa que se puedan usar libremente: por ejemplo, las direcciones de teselas de Google sin clave (mt0.google.com, google.cn…) no están permitidas por Google. Usted responde por el uso que haga de cada servicio (ver la sección 8 de los <a href="terminos.html">términos</a>).</p>
+<table class="mapas">
+<thead><tr><th>Servicio</th><th>Plantilla para copiar</th><th>Atribución (obligatoria)</th><th>Condiciones</th></tr></thead>
+<tbody>
+<tr><td>Google satélite (oficial)</td><td>En FONDOCONFIG elija «Google Satellite» y pegue su clave</td><td>CAD-JR la pone sola</td><td>Necesita una clave de <a href="https://developers.google.com/maps/documentation/tile" rel="noopener">Google Maps Platform</a> con la Map Tiles API. Google da una cuota mensual gratis y cobra por encima de ella.</td></tr>
+<tr><td>Esri World Imagery (satélite)</td><td><code>https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=SU_CLAVE</code></td><td><code>Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community</code></td><td>Cambie SU_CLAVE por su clave de una <a href="https://location.arcgis.com/" rel="noopener">cuenta de desarrollador de ArcGIS</a> (tiene una cuota mensual gratis). Sin clave no está permitido el uso comercial.</td></tr>
+<tr><td>OpenStreetMap (calles)</td><td><code>https://tile.openstreetmap.org/{z}/{x}/{y}.png</code></td><td><code>© colaboradores de OpenStreetMap</code></td><td>Uso ligero, sin descargar zonas enteras para trabajar sin internet. <a href="https://operations.osmfoundation.org/policies/tiles/" rel="noopener">Política de teselas</a>.</td></tr>
+<tr><td>OpenTopoMap (relieve y curvas)</td><td><code>https://tile.opentopomap.org/{z}/{x}/{y}.png</code></td><td><code>© colaboradores de OpenStreetMap, SRTM · estilo © OpenTopoMap (CC-BY-SA)</code></td><td>Uso ligero. Llega hasta el zoom 17.</td></tr>
+<tr><td>Sentinel-2 cloudless 2016 (satélite, 10 m)</td><td><code>https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg</code></td><td><code>Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)</code></td><td>Licencia CC BY 4.0. Solo sirve para zonas grandes. Las versiones de 2018 en adelante no permiten uso comercial sin <a href="https://cloudless.eox.at/" rel="noopener">licencia de EOX</a>.</td></tr>
+<tr><td>Sus propias teselas</td><td><code>C:\teselas\{z}\{x}\{y}.png</code></td><td>La que corresponda</td><td>Por ejemplo, una ortofoto suya cortada en teselas.</td></tr>
+</tbody></table>
+<p class="nota">Estos servicios son de terceros: pueden cambiar sus condiciones, sus direcciones o dejar de funcionar sin aviso. CAD-JR no está afiliado a ellos. También puede usar servicios WMS o WMTS con el comando <b>FONDOWMS</b> (por ejemplo, los del IGAC o de su municipio).</p>
 <h2>Cómo comprar</h2>
 <ol class="hace">
   <li>Pague con PayPal (desde cualquier país, en dólares) o con Wompi (desde Colombia: PSE, Nequi o tarjeta, en pesos).</li>

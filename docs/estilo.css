@@ -18,3 +18,6 @@ pre{white-space:pre-wrap;font:15px/1.5 system-ui,sans-serif}
 .clave{font:600 20px/1.3 ui-monospace,Consolas,monospace;letter-spacing:1px;user-select:all;word-break:break-all}
 .error{color:light-dark(#a3261b,#ff8a80)}
 input{font:inherit;padding:6px 8px;width:100%;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--ink)}
+.aviso{background:var(--pan);border-left:4px solid #d9822b;padding:10px 14px;border-radius:4px}
+.mapas{border-collapse:collapse;width:100%;font-size:14px}.mapas th,.mapas td{border:1px solid #8884;padding:6px 8px;vertical-align:top;text-align:left}
+.mapas code{word-break:break-all;font-size:12px}
