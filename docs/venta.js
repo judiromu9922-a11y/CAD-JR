@@ -1,5 +1,5 @@
 // ===== Lo único que hay que editar =====
-const SERVIDOR = "";          // dirección del servidor de licencias, p. ej. "https://cadjr-licencias.SU-CUENTA.workers.dev"
+const SERVIDOR = "https://cadjr-licencias.cadjr.workers.dev";          // dirección del servidor de licencias, p. ej. "https://cadjr-licencias.SU-CUENTA.workers.dev"
 const PAYPAL_CLIENT_ID = "";  // Client ID de la app de PayPal (es público; el secreto va solo en el servidor)
 const CONTACTO = "ventas.cadjr@gmail.com";          // correo de ventas y soporte
 const PRECIOS = { anual: ["USD 15", "COP 59.900"], renovar: ["USD 13,50", "COP 53.910"], academica: ["USD 9", "COP 35.900"] }; // iguales a PRECIOS del servidor
