@@ -19,17 +19,22 @@
 
 <h2>Licencia</h2>
 <div class="planes">
-  <section><h3>Anual</h3><p class="precio"><span data-precio="anual"></span></p>
-    <p>Todas las funciones y las versiones nuevas durante 12 meses. Al vencer, CAD-JR queda en solo lectura (sus dibujos siguen abriendo) hasta que renueve. Un equipo a la vez: puede pasarla a otro hasta 3 veces al año.</p>
-    <div class="pagos" data-plan="anual"></div><div class="resultado" data-resultado="anual"></div></section>
-  <section><h3>Renovar con 10 % de descuento</h3><p class="precio"><span data-precio="renovar"></span></p>
-    <p>12 meses más para su licencia anual, antes de que venza o hasta un mes después. Opcional, sin cobros automáticos.</p>
-    <p><input data-clave="renovar" placeholder="Su clave CJR-…" aria-label="Clave de la licencia a renovar"></p>
-    <div class="pagos" data-plan="renovar"></div><div class="resultado" data-resultado="renovar"></div></section>
-  <section><h3>Académica</h3><p class="precio"><span data-precio="academica"></span></p>
-    <p>12 meses para estudiantes y docentes con documento vigente, sin uso comercial. Un equipo a la vez.</p>
-    <div class="pagos" data-plan="academica"></div><div class="resultado" data-resultado="academica"></div></section>
+  <section data-tipo="comercial"><h3>Profesional</h3>
+    <fieldset class="periodo"><legend>Elija el tiempo</legend>
+      <label><input type="radio" name="p-comercial" value="mensual" checked> 1 mes · <span data-precio="mensual"></span></label>
+      <label><input type="radio" name="p-comercial" value="anual"> 12 meses · <span data-precio="anual"></span> <b>(2 meses gratis)</b></label></fieldset>
+    <p>Todas las funciones y las versiones nuevas. Un equipo a la vez: puede pasarla a otro hasta 3 veces al año.</p>
+    <div class="pagos"></div><div class="resultado"></div></section>
+  <section data-tipo="academica"><h3>Académica</h3>
+    <fieldset class="periodo"><legend>Elija el tiempo</legend>
+      <label><input type="radio" name="p-academica" value="academica_mes" checked> 1 mes · <span data-precio="academica_mes"></span></label>
+      <label><input type="radio" name="p-academica" value="academica"> 12 meses · <span data-precio="academica"></span> <b>(2 meses gratis)</b></label></fieldset>
+    <p>Para estudiantes y docentes con documento vigente, sin uso comercial. Un equipo a la vez.</p>
+    <div class="pagos"></div><div class="resultado"></div></section>
 </div>
+<p><label>¿Ya tiene una clave? Escríbala y el tiempo que compre se le suma (aunque ya haya vencido):
+  <input id="clave-existente" placeholder="CJR-… (opcional)" aria-label="Clave de licencia a la que se suma el tiempo"></label></p>
+<p class="nota">Son pagos únicos: no hay suscripción ni cobros automáticos. Al terminar el tiempo, CAD-JR queda en solo lectura (sus dibujos siguen abriendo) hasta que compre más.</p>
 <p><b>CAD-JR Móvil</b> (visor para Android) es gratis y no necesita licencia: la licencia cubre solo el programa de escritorio. Se entrega sin garantía; la ubicación, las fotos y las notas de voz se quedan en su teléfono. Ver los <a href="terminos.html">términos</a>.</p>
 <h2 id="mapas">Mapas de fondo</h2>
 <p>CAD-JR muestra debajo del dibujo cualquier servicio de teselas XYZ (comando <b>FONDOCONFIG</b> → «Otro servicio XYZ»: copie la plantilla en <b>Plantilla</b> y el crédito en <b>Atribución</b>). El dibujo necesita su sistema de referencia (comando <b>SISTEMA</b>).</p>
@@ -59,22 +64,28 @@
 <script src="venta.js"></script>
 <script>
 for (const el of document.querySelectorAll("[data-precio]")) el.textContent = PRECIOS[el.dataset.precio].join(" · ");
-for (const el of document.querySelectorAll("[data-plan]")) {
-  const plan = el.dataset.plan, res = document.querySelector(`[data-resultado="${plan}"]`);
-  el.innerHTML = '<p class="donde">Desde Colombia</p>' + (WOMPI[plan]
-      ? `<a class="boton wompi" href="${WOMPI[plan]}" rel="noopener">Wompi (PSE, Nequi, tarjeta)</a>`
-      : '<span class="boton apagado">Wompi · Próximamente</span>')
-    + '<p class="donde">Desde cualquier país</p><div class="paypal"></div>';
-  // Renovar: antes de ir a Wompi se comprueba que la clave existe y aún tiene el descuento
-  if (plan === "renovar") el.querySelector("a.wompi")?.addEventListener("click", async ev => {
-    if (!SERVIDOR) return;
+const claveExistente = () => document.getElementById("clave-existente").value.trim();
+for (const card of document.querySelectorAll("[data-tipo]")) {
+  const el = card.querySelector(".pagos"), res = card.querySelector(".resultado");
+  const producto = () => card.querySelector("input[type=radio]:checked").value;
+  el.innerHTML = '<p class="donde">Desde Colombia</p><span class="wompi-sitio"></span><p class="donde">Desde cualquier país</p><div class="paypal"></div>';
+  const ponerWompi = () => el.querySelector(".wompi-sitio").innerHTML = WOMPI[producto()]
+      ? `<a class="boton wompi" href="${WOMPI[producto()]}" rel="noopener">Wompi (PSE, Nequi, tarjeta)</a>`
+      : '<span class="boton apagado">Wompi · Próximamente</span>';
+  ponerWompi();
+  card.addEventListener("change", ponerWompi);
+  // Antes de ir a Wompi: si escribió una clave, se comprueba y se guarda para que gracias.html la envíe con el pago
+  el.addEventListener("click", async ev => {
+    if (!ev.target.closest("a.wompi") || !SERVIDOR) return;
     ev.preventDefault();
-    const clave = document.querySelector('[data-clave="renovar"]').value.trim();
+    const clave = claveExistente(), destino = ev.target.closest("a.wompi").href;
     try {
-      if (!clave) throw new Error("falta");
-      const d = await pedir("/renovable", { clave });
-      if (!d.renovable) throw new Error(d.plan === "anual" && !d.revocada ? "vencida" : "plan");
-      location.href = WOMPI.renovar;
+      if (clave) {
+        const d = await pedir("/clave", { clave });
+        if (d.revocada || d.plan !== (card.dataset.tipo === "comercial" ? "anual" : "academica")) throw new Error("plan");
+      }
+      sessionStorage.setItem("cadjr-clave", clave);
+      location.href = destino;
     } catch (e) { mostrarError(res, e); }
   });
   const pp = el.querySelector(".paypal");
@@ -82,12 +93,12 @@ for (const el of document.querySelectorAll("[data-plan]")) {
   conPaypal(() => paypal.Buttons({
     style: { layout: "horizontal", tagline: false, height: 38 },
     createOrder: async () => {
-      const clave = document.querySelector(`[data-clave="${plan}"]`)?.value.trim();
-      if (plan === "renovar" && !clave) { mostrarError(res, new Error("falta")); throw new Error("falta"); }
-      return (await pedir("/paypal/orden", { plan, clave })).id;
+      res.innerHTML = "";
+      try { return (await pedir("/paypal/orden", { plan: producto(), clave: claveExistente() || undefined })).id; }
+      catch (e) { mostrarError(res, e); throw e; }
     },
     onApprove: async d => { try { mostrarClave(res, await pedir("/paypal/capturar", { id: d.orderID })); } catch (e) { mostrarError(res, e); } },
-    onError: e => mostrarError(res, e)
+    onError: e => { if (!res.querySelector(".error")) mostrarError(res, e); }
   }).render(pp));
 }
 </script>
