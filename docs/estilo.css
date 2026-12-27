@@ -21,4 +21,4 @@ input{font:inherit;padding:6px 8px;width:100%;border:1px solid var(--mut);border
 .aviso{background:var(--pan);border-left:4px solid #d9822b;padding:10px 14px;border-radius:4px}
 .mapas{border-collapse:collapse;width:100%;font-size:14px}.mapas th,.mapas td{border:1px solid #8884;padding:6px 8px;vertical-align:top;text-align:left}
 .mapas code{word-break:break-all;font-size:12px}
-.periodo{border:0;padding:0;margin:8px 0}.periodo legend{font-size:13px;opacity:.8}.periodo label{display:block;margin:4px 0;font-size:17px}.periodo span{font-weight:600;color:var(--acento)}
+.periodo input{width:auto;margin:0 6px 0 0;accent-color:var(--acento)}.periodo{border:0;padding:0;margin:8px 0}.periodo legend{font-size:13px;opacity:.8}.periodo label{display:block;margin:4px 0;font-size:17px}.periodo span{font-weight:600;color:var(--acento)}
