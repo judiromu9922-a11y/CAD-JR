@@ -97,7 +97,7 @@ for (const card of document.querySelectorAll("[data-tipo]")) {
       try { return (await pedir("/paypal/orden", { plan: producto(), clave: claveExistente() || undefined })).id; }
       catch (e) { mostrarError(res, e); throw e; }
     },
-    onApprove: async d => { try { mostrarClave(res, await pedir("/paypal/capturar", { id: d.orderID })); } catch (e) { mostrarError(res, e); } },
+    onApprove: async d => { try { mostrarClave(res, await pedir("/paypal/capturar", { id: d.orderID })); } catch (e) { mostrarError(res, e); res.firstChild.textContent += ` Número de pedido de PayPal: ${d.orderID} (guárdelo: si ya se le cobró, escríbanos con ese número y le entregamos la clave).`; } },
     onError: e => { if (!res.querySelector(".error")) mostrarError(res, e); }
   }).render(pp));
 }
