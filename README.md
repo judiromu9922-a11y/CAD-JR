@@ -6,6 +6,8 @@ CAD-JR es un programa de dibujo CAD 2D para Windows que abre y guarda archivos D
 
 ## Descargar
 
+**Comprar licencia:** [judiromu9922-a11y.github.io/CAD-JR](https://judiromu9922-a11y.github.io/CAD-JR/#licencia) (PayPal desde cualquier país). Profesional: 9 USD al mes o 90 USD al año. Académica: 5 USD al mes o 50 USD al año. Los primeros 7 días son gratis.
+
 1. Abra la [última versión](../../releases/latest).
 2. Descargue un archivo. No necesita instalación (Windows 10/11, 64 bits):
    - `CAD-JR.exe`: unidades métricas, en español, inglés, portugués y francés.
@@ -32,6 +34,8 @@ Este repositorio contiene solo los ejecutables. El código fuente es privado.
 CAD-JR is a 2D CAD program for Windows that opens and saves DWG and DXF files, with tools for civil engineering, surveying and urban drainage.
 
 ### Download
+
+**Buy a license:** [judiromu9922-a11y.github.io/CAD-JR](https://judiromu9922-a11y.github.io/CAD-JR/#licencia) (PayPal, any country). Professional: 9 USD per month or 90 USD per year. Academic: 5 USD per month or 50 USD per year. The first 7 days are free.
 
 Open the [latest release](../../releases/latest) and download one file. No installation needed (Windows 10/11, 64-bit):
 
