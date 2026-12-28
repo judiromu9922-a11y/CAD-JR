@@ -1,6 +1,6 @@
 // ===== Lo único que hay que editar =====
 const SERVIDOR = "https://cadjr-licencias.cadjr.workers.dev";          // dirección del servidor de licencias, p. ej. "https://cadjr-licencias.SU-CUENTA.workers.dev"
-const PAYPAL_CLIENT_ID = "Af3uaPcUKjZofURXrClrvintwsPDxkWcnRQUeE5q2FHPby8QSx3J2UtV5_T8vGKxYCJL6FQoqueF467A";  // Client ID de la app de PayPal (es público; el secreto va solo en el servidor)
+const PAYPAL_CLIENT_ID = "BAACLGwn2f6scaiybGWQIla169ltSjnyVlHPJTooH7K0Oip32-kALG6EfAubgedG0oivEy2pldcCw_pBpg";  // Client ID de la app de PayPal (es público; el secreto va solo en el servidor)
 const CONTACTO = "ventas.cadjr@gmail.com";          // correo de ventas y soporte
 const PRECIOS = { mensual: ["USD 9", "COP 35.900"], anual: ["USD 90", "COP 359.900"], academica_mes: ["USD 5", "COP 19.900"], academica: ["USD 50", "COP 199.900"] }; // iguales a PRECIOS del servidor
 const WOMPI = { mensual: "", anual: "", academica_mes: "", academica: "" }; // links de pago de Wompi (https://checkout.wompi.co/l/...)
