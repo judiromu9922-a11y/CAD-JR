@@ -28,7 +28,7 @@ function mostrarError(el, e) {
 }
 
 function mostrarClave(el, d) {
-  el.innerHTML = `<p><b>Su clave de licencia</b> (guárdela: también sirve para pasarla a otro equipo):</p><p class="clave"></p>
+  el.innerHTML = `<p><b>Su clave de licencia</b> (guárdela: también sirve para pasarla a otro equipo; si pagó con PayPal, también le llega a su correo):</p><p class="clave"></p>
     <p>En CAD-JR escriba <b>LICENCIA</b> y péguela (si el tiempo se sumó a su clave, CAD-JR lo toma solo al conectarse). Vigente hasta <span class="hasta"></span>.</p>`;
   el.querySelector(".clave").textContent = d.clave;
   el.querySelector(".hasta").textContent = d.hasta;
