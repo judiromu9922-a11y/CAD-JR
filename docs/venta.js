@@ -29,6 +29,7 @@ const ERRORES = {
   verificar: "Primero verifique su correo institucional (la verificación dura 1 hora).",
   "sin-aprobar": "Su correo institucional aún no está aprobado: envíe su certificado y espere nuestro aviso.",
   enlace: "El enlace del correo venció (dura 7 días): verifique su correo con un código.",
+  datos: "Escriba su nombre completo y su universidad o institución.",
   aceptar: "Debe aceptar la política de datos y declarar que es mayor de edad.",
   "ya-solicitado": "Ya recibimos su solicitud hoy: responda el correo que le enviamos con su certificado.",
   "ya-academica": "Ese correo ya tiene una licencia académica vigente. Para sumarle tiempo, escriba su clave abajo.",

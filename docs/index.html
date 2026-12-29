@@ -39,6 +39,8 @@
     </div>
     <div class="solicitar-edu" hidden>
       <p>Su correo aún no está aprobado. Para pedirlo:</p>
+      <label>Nombre completo (como en el certificado) <input class="nombre-edu" autocomplete="name" maxlength="80"></label>
+      <label>Universidad o institución <input class="institucion-edu" autocomplete="organization" maxlength="100"></label>
       <label><input type="checkbox" class="acepta-politica"> Leí y acepto la <a href="politica-datos.html" target="_blank">política de tratamiento de datos</a>: autorizo revisar mi certificado, que se borra al decidir.</label>
       <label><input type="checkbox" class="acepta-mayor"> Soy mayor de edad.</label>
       <button type="button" class="boton enviar-solicitud" disabled>Enviar solicitud</button>
@@ -119,11 +121,12 @@ for (const card of document.querySelectorAll("[data-tipo=academica]")) {
   }
   // Autorización de datos (Ley 1581): casillas sin marcar por defecto; el servidor guarda qué versión aceptó y cuándo
   const sol = card.querySelector(".solicitar-edu"), boton = sol.querySelector(".enviar-solicitud");
-  const revisar = () => boton.disabled = !(sol.querySelector(".acepta-politica").checked && sol.querySelector(".acepta-mayor").checked);
-  sol.addEventListener("change", revisar);
+  const valor = c => sol.querySelector(c).value.trim();
+  const revisar = () => boton.disabled = !(sol.querySelector(".acepta-politica").checked && sol.querySelector(".acepta-mayor").checked && valor(".nombre-edu").length >= 3 && valor(".institucion-edu").length >= 2);
+  sol.addEventListener("change", revisar); sol.addEventListener("input", revisar);
   boton.addEventListener("click", async () => {
     try {
-      await pedir("/academica/solicitar", { ticket: card.dataset.ticket, politica: POLITICA_DATOS, mayor: sol.querySelector(".acepta-mayor").checked });
+      await pedir("/academica/solicitar", { ticket: card.dataset.ticket, politica: POLITICA_DATOS, mayor: sol.querySelector(".acepta-mayor").checked, nombre: valor(".nombre-edu"), institucion: valor(".institucion-edu") });
       sol.hidden = true; card.querySelector(".resultado").textContent = "Listo: le enviamos un correo. Respóndalo adjuntando su certificado; lo revisamos en 2 días hábiles y le avisamos para que pueda comprar.";
     } catch (e) { card.querySelector(".resultado").textContent = ERRORES[e.message] ?? "No se pudo enviar la solicitud."; }
   });
