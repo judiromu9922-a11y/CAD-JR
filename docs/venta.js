@@ -32,6 +32,8 @@ function mostrarClave(el, d) {
     <p>En CAD-JR escriba <b>LICENCIA</b> y péguela (si el tiempo se sumó a su clave, CAD-JR lo toma solo al conectarse). Vigente hasta <span class="hasta"></span>.</p>`;
   el.querySelector(".clave").textContent = d.clave;
   el.querySelector(".hasta").textContent = d.hasta;
+  // Para quien cierra la página sin copiarla: al volver, la vuelve a ver (solo en este navegador)
+  try { localStorage.setItem("cadjr-ultima-clave", JSON.stringify({ clave: d.clave, hasta: d.hasta })); } catch { }
 }
 
 let sdk;

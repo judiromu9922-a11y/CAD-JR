@@ -57,12 +57,24 @@
   <li>En CAD-JR escriba <b>LICENCIA</b> y pegue la clave. Necesita internet al activar y, de vez en cuando, para verificarla.</li>
   <li>¿Cambió de computador? Pegue la misma clave en el nuevo: el anterior queda en solo lectura.</li>
 </ol>
+<div id="mi-clave"></div>
+<p><label>¿Perdió su clave? Escriba el número de transacción que PayPal le envió por correo:
+  <input id="num-pago" placeholder="p. ej. 8AB12345CD678901E" aria-label="Número de transacción de PayPal"></label>
+  <button id="recuperar" type="button">Recuperar clave</button></p>
+<div id="recuperada"></div>
 <p class="nota">Precios finales. Puede retractarse dentro de los 5 días hábiles siguientes a la compra (Ley 1480 de 2011)
   escribiendo a <span data-contacto></span>. Lea los <a href="terminos.html">términos y condiciones</a> antes de comprar.</p>
 <footer><a href="terminos.html">Términos y condiciones</a> · <span data-contacto></span></footer>
 </main>
 <script src="venta.js"></script>
 <script>
+try { const u = JSON.parse(localStorage.getItem("cadjr-ultima-clave")); if (u?.clave) { const m = document.getElementById("mi-clave"); mostrarClave(m, u); m.firstChild.firstChild.textContent = "La última clave que compró en este navegador"; } } catch { }
+document.getElementById("recuperar").addEventListener("click", async () => {
+  const res = document.getElementById("recuperada"), id = document.getElementById("num-pago").value.trim();
+  if (!id || !SERVIDOR) return;
+  try { mostrarClave(res, await pedir("/recuperar", { id })); }
+  catch (e) { mostrarError(res, e.message === "id" ? new Error("pago") : e); }
+});
 for (const el of document.querySelectorAll("[data-precio]")) el.textContent = PRECIOS[el.dataset.precio].join(" · ");
 const claveExistente = () => document.getElementById("clave-existente").value.trim();
 for (const card of document.querySelectorAll("[data-tipo]")) {
