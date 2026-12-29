@@ -107,6 +107,16 @@ for (const card of document.querySelectorAll("[data-tipo=academica]")) {
       else card.querySelector(".solicitar-edu").hidden = false;
     } catch (e) { decir(ERRORES[e.message] ?? "No se pudo verificar.", true); }
   });
+  // Enlace del correo de aprobación (?academica=...): muestra el pago sin pedir otro código y quita el enlace de la barra
+  const enlace = new URLSearchParams(location.search).get("academica");
+  if (enlace) {
+    history.replaceState(null, "", location.pathname + "#licencia");
+    pedir("/academica/enlace", { ticket: enlace }).then(r => {
+      if (!r.aprobadoHasta) throw new Error("sin-aprobar");
+      card.dataset.ticket = enlace; card.querySelector(".verificar-edu").hidden = true; card.querySelector(".pagos").hidden = false;
+      card.querySelector(".resultado").textContent = "Correo aprobado: " + r.correo + " (hasta el " + r.aprobadoHasta + "). Ya puede pagar.";
+    }).catch(e => decir(ERRORES[e.message] ?? "El enlace venció: verifique su correo con un código.", true));
+  }
   // Autorización de datos (Ley 1581): casillas sin marcar por defecto; el servidor guarda qué versión aceptó y cuándo
   const sol = card.querySelector(".solicitar-edu"), boton = sol.querySelector(".enviar-solicitud");
   const revisar = () => boton.disabled = !(sol.querySelector(".acepta-politica").checked && sol.querySelector(".acepta-mayor").checked);
