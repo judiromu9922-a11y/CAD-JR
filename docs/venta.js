@@ -16,6 +16,8 @@ async function pedir(ruta, cuerpo) {
   return d;
 }
 
+// Versión de politica-datos.html; debe coincidir con POLITICA_DATOS del servidor.
+const POLITICA_DATOS = "2026-12-28";
 const ERRORES = {
   clave: "Esa clave de licencia no existe. Revise que la copió completa.",
   plan: "A esa clave no se le puede sumar este tiempo: es de otro tipo (profesional o académica) o está anulada. Borre la clave para comprar una licencia nueva.",
@@ -25,6 +27,9 @@ const ERRORES = {
   codigo: "El código no es correcto o ya venció. Pida uno nuevo.",
   correo: "No pudimos enviar el correo en este momento. Intente de nuevo en unos minutos.",
   verificar: "Primero verifique su correo institucional (la verificación dura 1 hora).",
+  "sin-aprobar": "Su correo institucional aún no está aprobado: envíe su certificado y espere nuestro aviso.",
+  aceptar: "Debe aceptar la política de datos y declarar que es mayor de edad.",
+  "ya-solicitado": "Ya recibimos su solicitud hoy: responda el correo que le enviamos con su certificado.",
   "ya-academica": "Ese correo ya tiene una licencia académica vigente. Para sumarle tiempo, escriba su clave abajo.",
   "otro-correo": "Esa clave académica está a nombre de otro correo institucional. Verifique con el correo con que la compró.",
 };

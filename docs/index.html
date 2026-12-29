@@ -29,13 +29,19 @@
     <fieldset class="periodo"><legend>Elija el tiempo</legend>
       <label><input type="radio" name="p-academica" value="academica_mes" checked> 1 mes · <span data-precio="academica_mes"></span></label>
       <label><input type="radio" name="p-academica" value="academica"> 12 meses · <span data-precio="academica"></span> <b>(2 meses gratis)</b></label></fieldset>
-    <p>Para estudiantes y docentes, sin uso comercial. Se compra con su <b>correo institucional</b> (de su universidad o colegio), verificado con un código en cada compra o renovación. Los planos y PDF llevan la marca «Versión académica». Un equipo a la vez: se pasa a otro 1 vez al año.</p>
+    <p>Para estudiantes y docentes <b>mayores de edad</b> de universidades e institutos, sin uso comercial. Antes de comprar: verifique su <b>correo institucional</b> y envíenos su <b>certificado de estudio o de docente</b>; al aprobarlo (2 días hábiles) puede comprar durante 6 meses. Los planos y PDF llevan la marca «Versión académica». Un equipo a la vez: se pasa a otro 1 vez al año.</p>
     <div class="verificar-edu">
       <label>Correo institucional <input class="correo-edu" type="email" autocomplete="email" placeholder="usted@universidad.edu.co"></label>
       <button type="button" class="boton enviar-codigo">Enviarme el código</button>
       <div class="paso-codigo" hidden><label>Código de 6 dígitos que le llegó <input class="codigo-edu" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
       <button type="button" class="boton verificar-codigo">Verificar</button></div>
       <p class="edu-estado" aria-live="polite"></p>
+    </div>
+    <div class="solicitar-edu" hidden>
+      <p>Su correo aún no está aprobado. Para pedirlo:</p>
+      <label><input type="checkbox" class="acepta-politica"> Leí y acepto la <a href="politica-datos.html" target="_blank">política de tratamiento de datos</a>: autorizo revisar mi certificado, que se borra al decidir.</label>
+      <label><input type="checkbox" class="acepta-mayor"> Soy mayor de edad.</label>
+      <button type="button" class="boton enviar-solicitud" disabled>Enviar solicitud</button>
     </div>
     <div class="pagos" hidden></div><div class="resultado"></div></section>
 </div>
@@ -94,10 +100,22 @@ for (const card of document.querySelectorAll("[data-tipo=academica]")) {
   });
   card.querySelector(".verificar-codigo").addEventListener("click", async () => {
     try {
-      card.dataset.ticket = (await pedir("/academica/verificar", { correo: correo.value.trim(), codigo: card.querySelector(".codigo-edu").value.trim() })).ticket;
-      card.querySelector(".pagos").hidden = false; card.querySelector(".verificar-edu").hidden = true;
-      decir(""); card.querySelector(".resultado").textContent = "Correo verificado: " + correo.value.trim() + ". Ya puede pagar (tiene 1 hora).";
+      const r = await pedir("/academica/verificar", { correo: correo.value.trim(), codigo: card.querySelector(".codigo-edu").value.trim() });
+      card.dataset.ticket = r.ticket; card.querySelector(".verificar-edu").hidden = true; decir("");
+      if (r.aprobadoHasta) { card.querySelector(".pagos").hidden = false; card.querySelector(".resultado").textContent = "Correo aprobado hasta el " + r.aprobadoHasta + ". Ya puede pagar (tiene 1 hora)."; }
+      else if (r.solicitado) card.querySelector(".resultado").textContent = "Ya recibimos su solicitud: responda el correo que le enviamos con su certificado. Le avisaremos al aprobarlo.";
+      else card.querySelector(".solicitar-edu").hidden = false;
     } catch (e) { decir(ERRORES[e.message] ?? "No se pudo verificar.", true); }
+  });
+  // Autorización de datos (Ley 1581): casillas sin marcar por defecto; el servidor guarda qué versión aceptó y cuándo
+  const sol = card.querySelector(".solicitar-edu"), boton = sol.querySelector(".enviar-solicitud");
+  const revisar = () => boton.disabled = !(sol.querySelector(".acepta-politica").checked && sol.querySelector(".acepta-mayor").checked);
+  sol.addEventListener("change", revisar);
+  boton.addEventListener("click", async () => {
+    try {
+      await pedir("/academica/solicitar", { ticket: card.dataset.ticket, politica: POLITICA_DATOS, mayor: sol.querySelector(".acepta-mayor").checked });
+      sol.hidden = true; card.querySelector(".resultado").textContent = "Listo: le enviamos un correo. Respóndalo adjuntando su certificado; lo revisamos en 2 días hábiles y le avisamos para que pueda comprar.";
+    } catch (e) { card.querySelector(".resultado").textContent = ERRORES[e.message] ?? "No se pudo enviar la solicitud."; }
   });
 }
 for (const card of document.querySelectorAll("[data-tipo]")) {

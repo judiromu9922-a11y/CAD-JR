@@ -23,3 +23,4 @@ input{font:inherit;padding:6px 8px;width:100%;border:1px solid var(--mut);border
 .mapas code{word-break:break-all;font-size:12px}
 .periodo input{width:auto;margin:0 6px 0 0;accent-color:var(--acento)}.periodo{border:0;padding:0;margin:8px 0}.periodo legend{font-size:13px;opacity:.8}.periodo label{display:block;margin:4px 0;font-size:17px}.periodo span{font-weight:600;color:var(--acento)}
 button.boton{border:0;cursor:pointer;font:inherit;font-weight:600}.verificar-edu label{display:block;margin:6px 0}.verificar-edu input{margin-top:4px}.paso-codigo{margin-top:8px}
+.solicitar-edu label{display:block;margin:6px 0}
