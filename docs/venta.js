@@ -20,6 +20,13 @@ const ERRORES = {
   clave: "Esa clave de licencia no existe. Revise que la copió completa.",
   plan: "A esa clave no se le puede sumar este tiempo: es de otro tipo (profesional o académica) o está anulada. Borre la clave para comprar una licencia nueva.",
   pago: "El pago no aparece aprobado. Si ya le cobraron, escríbanos con el comprobante.",
+  "correo-edu": "Ese no parece un correo institucional (por ejemplo usted@universidad.edu.co). Si su universidad usa otro dominio, escríbanos.",
+  esperar: "Ya le enviamos un código hace poco. Espere un minuto (máximo 5 códigos al día).",
+  codigo: "El código no es correcto o ya venció. Pida uno nuevo.",
+  correo: "No pudimos enviar el correo en este momento. Intente de nuevo en unos minutos.",
+  verificar: "Primero verifique su correo institucional (la verificación dura 1 hora).",
+  "ya-academica": "Ese correo ya tiene una licencia académica vigente. Para sumarle tiempo, escriba su clave abajo.",
+  "otro-correo": "Esa clave académica está a nombre de otro correo institucional. Verifique con el correo con que la compró.",
 };
 
 function mostrarError(el, e) {

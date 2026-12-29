@@ -29,8 +29,15 @@
     <fieldset class="periodo"><legend>Elija el tiempo</legend>
       <label><input type="radio" name="p-academica" value="academica_mes" checked> 1 mes · <span data-precio="academica_mes"></span></label>
       <label><input type="radio" name="p-academica" value="academica"> 12 meses · <span data-precio="academica"></span> <b>(2 meses gratis)</b></label></fieldset>
-    <p>Para estudiantes y docentes con documento vigente, sin uso comercial. Un equipo a la vez.</p>
-    <div class="pagos"></div><div class="resultado"></div></section>
+    <p>Para estudiantes y docentes, sin uso comercial. Se compra con su <b>correo institucional</b> (de su universidad o colegio), verificado con un código en cada compra o renovación. Los planos y PDF llevan la marca «Versión académica». Un equipo a la vez: se pasa a otro 1 vez al año.</p>
+    <div class="verificar-edu">
+      <label>Correo institucional <input class="correo-edu" type="email" autocomplete="email" placeholder="usted@universidad.edu.co"></label>
+      <button type="button" class="boton enviar-codigo">Enviarme el código</button>
+      <div class="paso-codigo" hidden><label>Código de 6 dígitos que le llegó <input class="codigo-edu" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+      <button type="button" class="boton verificar-codigo">Verificar</button></div>
+      <p class="edu-estado" aria-live="polite"></p>
+    </div>
+    <div class="pagos" hidden></div><div class="resultado"></div></section>
 </div>
 <p><label>¿Ya tiene una clave? Escríbala y el tiempo que compre se le suma (aunque ya haya vencido):
   <input id="clave-existente" placeholder="CJR-… (opcional)" aria-label="Clave de licencia a la que se suma el tiempo"></label></p>
@@ -77,6 +84,22 @@ document.getElementById("recuperar").addEventListener("click", async () => {
 });
 for (const el of document.querySelectorAll("[data-precio]")) el.textContent = PRECIOS[el.dataset.precio].join(" · ");
 const claveExistente = () => document.getElementById("clave-existente").value.trim();
+// Académica: el correo institucional se verifica con un código antes de mostrar los pagos (el servidor lo exige en cada orden)
+for (const card of document.querySelectorAll("[data-tipo=academica]")) {
+  const correo = card.querySelector(".correo-edu"), estado = card.querySelector(".edu-estado"), paso = card.querySelector(".paso-codigo");
+  const decir = (t, error) => { estado.textContent = t; estado.className = "edu-estado" + (error ? " error" : ""); };
+  card.querySelector(".enviar-codigo").addEventListener("click", async () => {
+    try { await pedir("/academica/codigo", { correo: correo.value.trim() }); paso.hidden = false; card.querySelector(".codigo-edu").focus(); decir("Le enviamos un código a " + correo.value.trim() + " (revise también el spam). Vence en 15 minutos."); }
+    catch (e) { decir(ERRORES[e.message] ?? "No se pudo enviar el código.", true); }
+  });
+  card.querySelector(".verificar-codigo").addEventListener("click", async () => {
+    try {
+      card.dataset.ticket = (await pedir("/academica/verificar", { correo: correo.value.trim(), codigo: card.querySelector(".codigo-edu").value.trim() })).ticket;
+      card.querySelector(".pagos").hidden = false; card.querySelector(".verificar-edu").hidden = true;
+      decir(""); card.querySelector(".resultado").textContent = "Correo verificado: " + correo.value.trim() + ". Ya puede pagar (tiene 1 hora).";
+    } catch (e) { decir(ERRORES[e.message] ?? "No se pudo verificar.", true); }
+  });
+}
 for (const card of document.querySelectorAll("[data-tipo]")) {
   const el = card.querySelector(".pagos"), res = card.querySelector(".resultado");
   const producto = () => card.querySelector("input[type=radio]:checked").value;
@@ -106,7 +129,7 @@ for (const card of document.querySelectorAll("[data-tipo]")) {
     style: { layout: "horizontal", tagline: false, height: 38 },
     createOrder: async () => {
       res.innerHTML = "";
-      try { return (await pedir("/paypal/orden", { plan: producto(), clave: claveExistente() || undefined })).id; }
+      try { return (await pedir("/paypal/orden", { plan: producto(), clave: claveExistente() || undefined, ticket: card.dataset.ticket })).id; }
       catch (e) { mostrarError(res, e); throw e; }
     },
     onApprove: async d => { try { mostrarClave(res, await pedir("/paypal/capturar", { id: d.orderID })); } catch (e) { mostrarError(res, e); res.firstChild.textContent += ` Número de pedido de PayPal: ${d.orderID} (guárdelo: si ya se le cobró, escríbanos con ese número y le entregamos la clave).`; } },
