@@ -11,10 +11,7 @@
 <script src="venta.js"></script>
 <script>
 const id = new URLSearchParams(location.search).get("id"), res = document.getElementById("res");
-// La clave escrita en la página antes de ir a Wompi (si la hubo): el pago se suma a ella
-async function confirmar(clave) {
-  try { mostrarClave(res, await pedir("/wompi/confirmar", { id, clave })); } catch (e) { mostrarError(res, e); }
-}
-if (id && SERVIDOR) confirmar(sessionStorage.getItem("cadjr-clave") || undefined); else mostrarError(res, new Error("pago"));
+// La clave a la que se suma el pago ya va ligada al pago en el servidor
+if (id && SERVIDOR) pedir("/wompi/confirmar", { id }).then(d => mostrarClave(res, d), e => mostrarError(res, e)); else mostrarError(res, new Error("pago"));
 </script>
 </body></html>

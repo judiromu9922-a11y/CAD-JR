@@ -73,8 +73,8 @@
   <li>¿Cambió de computador? Pegue la misma clave en el nuevo: el anterior queda en solo lectura.</li>
 </ol>
 <div id="mi-clave"></div>
-<p><label>¿Perdió su clave? Escriba el número de transacción que PayPal le envió por correo:
-  <input id="num-pago" placeholder="p. ej. 8AB12345CD678901E" aria-label="Número de transacción de PayPal"></label>
+<p><label>¿Perdió su clave? Escriba el número de transacción que PayPal o Wompi le envió por correo:
+  <input id="num-pago" placeholder="p. ej. 8AB12345CD678901E" aria-label="Número de transacción de PayPal o Wompi"></label>
   <button id="recuperar" type="button">Recuperar clave</button></p>
 <div id="recuperada"></div>
 <p class="nota">Precios finales. Puede retractarse dentro de los 5 días hábiles siguientes a la compra (Ley 1480 de 2011)
@@ -135,24 +135,14 @@ for (const card of document.querySelectorAll("[data-tipo]")) {
   const el = card.querySelector(".pagos"), res = card.querySelector(".resultado");
   const producto = () => card.querySelector("input[type=radio]:checked").value;
   el.innerHTML = '<p class="donde">Desde Colombia</p><span class="wompi-sitio"></span><p class="donde">Desde cualquier país</p><div class="paypal"></div>';
-  const ponerWompi = () => el.querySelector(".wompi-sitio").innerHTML = WOMPI[producto()]
-      ? `<a class="boton wompi" href="${WOMPI[producto()]}" rel="noopener">Wompi (PSE, Nequi, tarjeta)</a>`
-      : '<span class="boton apagado">Wompi · Próximamente</span>';
-  ponerWompi();
-  card.addEventListener("change", ponerWompi);
-  // Antes de ir a Wompi: si escribió una clave, se comprueba y se guarda para que gracias.html la envíe con el pago
-  el.addEventListener("click", async ev => {
-    if (!ev.target.closest("a.wompi") || !SERVIDOR) return;
-    ev.preventDefault();
-    const clave = claveExistente(), destino = ev.target.closest("a.wompi").href;
-    try {
-      if (clave) {
-        const d = await pedir("/clave", { clave });
-        if (d.revocada || d.plan !== (card.dataset.tipo === "comercial" ? "anual" : "academica")) throw new Error("plan");
-      }
-      sessionStorage.setItem("cadjr-clave", clave);
-      location.href = destino;
-    } catch (e) { mostrarError(res, e); }
+  // El servidor revisa la compra (clave, académica aprobada) y arma el pago firmado; la clave queda ligada al pago
+  el.querySelector(".wompi-sitio").innerHTML = WOMPI && SERVIDOR
+    ? '<button class="boton wompi" type="button">Wompi (PSE, Nequi, tarjeta)</button>'
+    : '<span class="boton apagado">Wompi · Próximamente</span>';
+  el.querySelector("button.wompi")?.addEventListener("click", async ev => {
+    res.innerHTML = ""; ev.target.disabled = true;
+    try { location.href = (await pedir("/wompi/orden", { plan: producto(), clave: claveExistente() || undefined, ticket: card.dataset.ticket })).url; }
+    catch (e) { mostrarError(res, e); ev.target.disabled = false; }
   });
   const pp = el.querySelector(".paypal");
   if (!SERVIDOR || !PAYPAL_CLIENT_ID) { pp.innerHTML = '<span class="boton apagado">PayPal · Próximamente</span>'; continue; }

@@ -3,7 +3,7 @@ const SERVIDOR = "https://cadjr-licencias.cadjr.workers.dev";          // direcc
 const PAYPAL_CLIENT_ID = "BAACLGwn2f6scaiybGWQIla169ltSjnyVlHPJTooH7K0Oip32-kALG6EfAubgedG0oivEy2pldcCw_pBpg";  // Client ID de la app de PayPal (es público; el secreto va solo en el servidor)
 const CONTACTO = "ventas.cadjr@gmail.com";          // correo de ventas y soporte
 const PRECIOS = { mensual: ["USD 9", "COP 35.900"], anual: ["USD 90", "COP 359.900"], academica_mes: ["USD 5", "COP 19.900"], academica: ["USD 50", "COP 199.900"] }; // iguales a PRECIOS del servidor
-const WOMPI = { mensual: "", anual: "", academica_mes: "", academica: "" }; // links de pago de Wompi (https://checkout.wompi.co/l/...)
+const WOMPI = false; // true cuando el servidor tenga WOMPI_LLAVE_PUBLICA y WOMPI_INTEGRIDAD
 // =======================================
 
 for (const el of document.querySelectorAll("[data-contacto]"))
@@ -33,6 +33,7 @@ const ERRORES = {
   aceptar: "Debe aceptar la política de datos y declarar que es mayor de edad.",
   "ya-solicitado": "Ya recibimos su solicitud hoy: responda el correo que le enviamos con su certificado.",
   "ya-academica": "Ese correo ya tiene una licencia académica vigente. Para sumarle tiempo, escriba su clave abajo.",
+  wompi: "Wompi no está disponible en este momento. Intente más tarde o pague con PayPal.",
   "otro-correo": "Esa clave académica está a nombre de otro correo institucional. Verifique con el correo con que la compró.",
 };
 
